@@ -1,0 +1,53 @@
+# Java / Maven / Gradle
+*.class
+*.jar
+*.war
+*.ear
+target/
+build/
+.gradle/
+.mvn/wrapper/maven-wrapper.jar
+
+# Spring Boot / runtime
+*.log
+logs/
+application-local.yml
+application-*.local.yml
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+credentials/
+
+# Local uploads and user-generated media
+uploads/
+media/
+/var/lib/socialapp/uploads/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# OS / temporary / coverage
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp
+*.bak
+test-output/
+coverage/
