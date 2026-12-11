@@ -1,0 +1,22 @@
+[Unit]
+Description=SocialApp Spring Boot service
+After=network.target mysqld.service
+Wants=mysqld.service
+
+[Service]
+Type=simple
+User=socialapp
+Group=socialapp
+WorkingDirectory=/opt/socialapp
+Environment=DB_URL=jdbc:mysql://localhost:3306/socialapp?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=utf8
+Environment=DB_USERNAME=socialuser
+EnvironmentFile=-/etc/socialapp/socialapp.env
+ExecStart=/usr/bin/java -jar /opt/socialapp/socialapp.jar
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
