@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:socialapp_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+JWT_SECRET: "test-only-secret-key-123456789012345678901234567890"
+JWT_EXPIRATION_MS: 86400000
+UPLOAD_DIR: "${java.io.tmpdir}/socialapp-test-uploads"
