@@ -20,6 +20,6 @@ public class SocialApiController {
  @GetMapping("/users/{id}/counts") public Map<String,Long> counts(@PathVariable long id){return Map.of("followers",s.followers(id),"following",s.following(id));}
  @GetMapping("/search/posts") public Page<Post> searchPosts(@RequestParam String q,@RequestParam(defaultValue="0") int page){return s.searchPosts(q,page);}
  @GetMapping("/search/users") public List<AppUser> searchUsers(@RequestParam String q){return s.searchUsers(q);}
- @GetMapping("/me") public Map<String,Object> me(Authentication a){AppUser u=s.user(me(a));return Map.of("username",u.getUsername(),"email",u.getEmail(),"bio",Objects.toString(u.getBio(),""),"followers",s.followers(u.getId()),"following",s.following(u.getId()));}
+ @GetMapping("/me") public Map<String,Object> getMe(Authentication a){AppUser u=s.user(me(a));return Map.of("username",u.getUsername(),"email",u.getEmail(),"bio",Objects.toString(u.getBio(),""),"followers",s.followers(u.getId()),"following",s.following(u.getId()));}
  @PutMapping("/me") public Map<String,Object> profile(Authentication a,@Valid @RequestBody ProfileRequest r){AppUser u=s.user(me(a));u.setBio(r.bio());return Map.of("username",u.getUsername(),"bio",Objects.toString(u.getBio(),""));}
 }

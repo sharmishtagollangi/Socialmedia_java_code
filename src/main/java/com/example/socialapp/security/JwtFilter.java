@@ -11,7 +11,7 @@ public class JwtFilter extends OncePerRequestFilter {
   String h=req.getHeader("Authorization");
   if(h!=null&&h.startsWith("Bearer ")&&SecurityContextHolder.getContext().getAuthentication()==null){
    try{String name=jwt.subject(h.substring(7)); if(users.findByUsername(name).isPresent()){
-    var auth=new UsernamePasswordAuthenticationToken(User.withUsername(name).password("").authorities(List.of("ROLE_USER")).build(),null,List.of(new SimpleGrantedAuthority("ROLE_USER")));
+    var auth=new UsernamePasswordAuthenticationToken(User.withUsername(name).password("").authorities("ROLE_USER").build(),null,List.of(new SimpleGrantedAuthority("ROLE_USER")));
     SecurityContextHolder.getContext().setAuthentication(auth);
    }}catch(Exception ignored){ }
   } chain.doFilter(req,res);
