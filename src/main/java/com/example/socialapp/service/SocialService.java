@@ -12,7 +12,7 @@ public class SocialService {
  public Post editPost(String who,long id,String content){Post p=post(id);if(!p.getAuthor().getUsername().equals(who))throw new ResponseStatusException(HttpStatus.FORBIDDEN);p.setContent(content);return posts.save(p);}
  public void deletePost(String who,long id){Post p=post(id);if(!p.getAuthor().getUsername().equals(who))throw new ResponseStatusException(HttpStatus.FORBIDDEN);posts.delete(p);}
  public Post post(long id){return posts.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Post not found"));}
- public Page<Post> feed(String who,boolean following,int page){Pageable pg=PageRequest.of(Math.max(0,page),20);if(!following)return posts.findAllByOrderByCreatedAtDesc(pg);return posts.findByAuthorIdInOrderByCreatedAtDesc(followedIds(user(who)),pg);}
+ public Page<Post> feed(String who,boolean following,int page){Pageable pg=PageRequest.of(Math.max(0,page),20);if(!following)return posts.findAllByOrderByCreatedAtDesc(pg);List<Long> ids=new ArrayList<>();ids.add(user(who).getId());return posts.findByAuthorIdInOrderByCreatedAtDesc(followedIds(user(who)),pg);}
  private List<Long> followedIds(AppUser u){List<Long> ids=new ArrayList<>();ids.add(u.getId());for(Follow f:follows.findByFollowerId(u.getId())) ids.add(f.getFollowed().getId());return ids;}
  @Transactional public boolean toggleLike(String who,long id){AppUser u=user(who);Post p=post(id);var existing=likes.findByPostIdAndUserId(id,u.getId());if(existing.isPresent()){likes.delete(existing.get());return false;}likes.save(new PostLike(p,u));return true;}
  public Comment comment(String who,long id,String content){return comments.save(new Comment(post(id),user(who),content));}

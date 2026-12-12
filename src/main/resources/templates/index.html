@@ -1,0 +1,20 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SocialApp</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#182033;font:15px system-ui}header{background:#fff;border-bottom:1px solid #e5e8ef;padding:16px max(calc((100% - 900px)/2),20px);display:flex;justify-content:space-between;align-items:center}main{max-width:720px;margin:28px auto;padding:0 16px}.panel,.post{background:white;border:1px solid #e7eaf0;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 18px #17255408}textarea,input{width:100%;padding:12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;margin:8px 0}button,.btn{background:#5b5ce2;color:white;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none}.muted{color:#697386}.post p{white-space:pre-wrap}.top{display:flex;justify-content:space-between;align-items:center}.tag{color:#5b5ce2}
+</style></head><body>
+<header><strong>🌐 SocialApp</strong><nav><a href="/">Home</a>　<a th:href="@{/?following=true}">Following</a>　<a href="/login" th:if="${me == null}">Login</a><form th:if="${me != null}" method="post" action="/logout" style="display:inline"><button>Logout</button></form></nav></header>
+<main>
+<div th:if="${me == null}" class="panel"><h1>Share your world.</h1><p class="muted">A simple place to connect, post and discover.</p><a class="btn" href="/register">Create account</a> <a href="/login">Log in</a></div>
+<div th:if="${me != null}" class="panel"><div class="top"><h2 th:text="'Welcome, @'+${me}">Welcome</h2><span class="muted">Your community feed</span></div>
+<textarea id="postContent" maxlength="2000" placeholder="What’s happening?"></textarea><button onclick="createPost()">Publish post</button><p id="msg" class="muted"></p>
+<div style="margin-top:12px"><input id="search" placeholder="Search posts or hashtags"><button onclick="searchPosts()">Search</button></div></div>
+<section id="feed"><article class="post" th:each="p : ${posts}"><div class="top"><strong th:text="'@'+${p.author.username}">@user</strong><small class="muted" th:text="${p.createdAt}">date</small></div><p th:text="${p.content}">Post text</p><div class="muted">Post #<span th:text="${p.id}">1</span></div><button th:attr="onclick='likePost('+${p.id}+')'">♥ Like</button><button class="btn" style="background:#7b8190" th:attr="onclick='commentPost('+${p.id}+')'">Comment</button><span class="muted" th:id="'like-'+${p.id}"></span></article></section>
+</main>
+<script>
+async function api(url,opts={}){let r=await fetch(url,{headers:{'Content-Type':'application/json',...(opts.headers||{})},...opts});let d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Request failed');return d}
+async function createPost(){try{await api('/api/posts',{method:'POST',body:JSON.stringify({content:document.getElementById('postContent').value})});location.reload()}catch(e){document.getElementById('msg').textContent=e.message}}
+async function likePost(id){try{let d=await api('/api/posts/'+id+'/like',{method:'POST'});document.getElementById('like-'+id).textContent=d.count+' likes'}catch(e){alert(e.message)}}
+async function commentPost(id){let content=prompt('Write a comment');if(content)try{await api('/api/posts/'+id+'/comments',{method:'POST',body:JSON.stringify({content})});alert('Comment added')}catch(e){alert(e.message)}}
+async function searchPosts(){let q=document.getElementById('search').value;let d=await api('/api/search/posts?q='+encodeURIComponent(q));document.getElementById('feed').innerHTML=d.content.map(p=>`<article class="post"><b>@${p.author.username}</b><p>${escapeHtml(p.content)}</p></article>`).join('')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script></body></html>

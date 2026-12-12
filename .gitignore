@@ -7,6 +7,7 @@ target/
 build/
 .gradle/
 .mvn/wrapper/maven-wrapper.jar
+!**/src/**/target/
 
 # Spring Boot / runtime
 *.log
@@ -42,12 +43,14 @@ media/
 .classpath
 .settings/
 
-# OS / temporary / coverage
+# OS / temporary
 .DS_Store
 Thumbs.db
 *.swp
 *.swo
 *.tmp
 *.bak
+
+# Test / coverage output
 test-output/
 coverage/
